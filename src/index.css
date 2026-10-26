@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Albert Sans", ui-sans-serif, sans-serif;
+
+  --color-ink-950: #0c1b33;
+  --color-ink-900: #12284a;
+  --color-ink-800: #1b3763;
+  --color-ink-700: #274a82;
+  --color-ink-100: #e4eaf3;
+
+  --color-surface: #f3f5f8;
+  --color-line: #dde3ec;
+  --color-body: #1a2433;
+  --color-muted: #5b677a;
+  --color-gold: #c99a2e;
+
+  --color-morning: #f0a130;
+  --color-morning-soft: #fdf1dc;
+  --color-afternoon: #2a8ab5;
+  --color-afternoon-soft: #ddf0f8;
+  --color-night: #4a4fa3;
+  --color-night-soft: #e3e4f5;
+
+  --color-ok: #2e8b57;
+  --color-ok-soft: #e1f3e9;
+  --color-warn: #a86b0c;
+  --color-warn-soft: #fcf0d9;
+  --color-danger: #b8322a;
+  --color-danger-soft: #fbe5e3;
+}
+
+@layer base {
+  html { font-family: var(--font-sans); }
+  body {
+    background: var(--color-surface);
+    color: var(--color-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink-700);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-[10px] border border-line bg-white;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold
+           transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-ink-900 text-white hover:bg-ink-800; }
+  .btn-ghost   { @apply border border-line bg-white text-body hover:bg-surface; }
+  .btn-danger  { @apply bg-danger text-white hover:opacity-90; }
+
+  .label { @apply mb-1.5 block text-sm font-semibold text-body; }
+  .field {
+    @apply w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-[15px] text-body
+           placeholder:text-muted/70 transition-colors hover:border-ink-700/40;
+  }
+  .field:focus { border-color: var(--color-ink-700); outline: none; box-shadow: 0 0 0 3px rgb(39 74 130 / 0.18); }
+
+  .skeleton { @apply animate-pulse rounded-md bg-ink-100; }
+
+  /* Control-room grid texture for the dark login panel */
+  .grid-texture {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* The time marker slides in once on page load */
+  .band-marker { transition: left 1100ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-marker { transition: none; }
+  .skeleton { animation: none; }
+}
