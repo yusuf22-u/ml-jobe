@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'sdms_token';
+const BASE = `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api`;
 
 export const tokenStore = {
   get: () => localStorage.getItem(TOKEN_KEY),
@@ -10,7 +11,7 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
   const token = tokenStore.get();
   let res;
   try {
-    res = await fetch(`/api${path}`, {
+   res = await fetch(`${BASE}${path}`, {
       method,
       signal,
       headers: {
@@ -25,6 +26,11 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
     e.status = 0;
     throw e;
   }
+  if (res.ok && data === null) {
+  const e = new Error('The server sent an unexpected response. Check that VITE_API_URL points to the backend.');
+  e.status = 502;
+  throw e;
+}
 
   let data = null;
   try { data = await res.json(); } catch { /* empty body */ }
@@ -44,7 +50,7 @@ export async function downloadFile(path, fallbackName = 'report.csv') {
   const token = tokenStore.get();
   let res;
   try {
-    res = await fetch(`/api${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+   res = await fetch(`${BASE}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
   } catch {
     throw new Error('Cannot reach the server. Check that the backend is running and try again.');
   }
