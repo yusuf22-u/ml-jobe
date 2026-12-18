@@ -18,11 +18,15 @@ export function AuthProvider({ children }) {
 
   // On page load, confirm the stored token is still valid
   useEffect(() => {
-    if (!tokenStore.get()) { setLoading(false); return; }
-    api('/auth/me')
-      .catch(() => clear())
-      .finally(() => setLoading(false));
-  }, [clear]);
+  if (!tokenStore.get()) { setLoading(false); return; }
+  api('/auth/me')
+    .then((d) => {
+      localStorage.setItem(USER_KEY, JSON.stringify(d.user)); // picks up role changes
+      setUser(d.user);
+    })
+    .catch((e) => { if (e.status === 401) clear(); }) // a network error should not sign people out
+    .finally(() => setLoading(false));
+}, [clear]);
 
   // The API client fires this when any request returns 401 (expired token)
   useEffect(() => {

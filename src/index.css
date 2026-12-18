@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Albert Sans", ui-sans-serif, sans-serif;
-
+ --font-sans: "Albert Sans Variable", "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+--font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Albert Sans Variable", ui-sans-serif, sans-serif;
   --color-ink-950: #0c1b33;
   --color-ink-900: #12284a;
   --color-ink-800: #1b3763;

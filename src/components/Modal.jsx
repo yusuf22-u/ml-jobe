@@ -34,7 +34,7 @@ export default function Modal({ title, onClose, children, size = 'md' }) {
 
   return (
     <div
-      className={`max-h-[90vh] w-full ${size === 'lg' ? 'max-w-2xl' : 'max-w-md'} overflow-y-auto rounded-[10px] bg-white shadow-2xl outline-none`}
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-ink-950/55 sm:items-center sm:p-4"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -44,14 +44,15 @@ export default function Modal({ title, onClose, children, size = 'md' }) {
         aria-modal="true"
         aria-label={title}
         onKeyDown={onKeyDown}
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[10px] bg-white shadow-2xl outline-none"
+        className={`max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-[14px] bg-white shadow-2xl outline-none
+          sm:max-h-[90dvh] sm:rounded-[10px] ${size === 'lg' ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="text-xl font-semibold text-ink-900">{title}</h2>
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white px-4 py-3.5 sm:px-5 sm:py-4">
+          <h2 className="text-lg font-semibold text-ink-900 sm:text-xl">{title}</h2>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1.5 text-muted hover:bg-surface hover:text-ink-900"
+            className="-mr-1.5 rounded-md p-2 text-muted hover:bg-surface hover:text-ink-900"
           >
             <X size={20} />
           </button>
